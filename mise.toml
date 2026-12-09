@@ -8,6 +8,6 @@ lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 go = "1.27.5"
 node = "26.14.0"
 hugo-extended = "0.170.1"
-"github:sass/dart-sass" = "1.108.2"
+"github:sass/dart-sass" = "1.109.0"
 actionlint = "1.7.12"
 rumdl = "v0.4.1"
