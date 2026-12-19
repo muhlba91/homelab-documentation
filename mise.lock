@@ -26,26 +26,26 @@ url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/3849248
 provenance = "github-attestations"
 
 [[tools."github:sass/dart-sass"]]
-version = "2.1.0"
+version = "2.2.0"
 backend = "github:sass/dart-sass"
-specifiers = ["2.1.0"]
+specifiers = ["2.2.0"]
 
 [tools."github:sass/dart-sass"."platforms.linux-arm64"]
-checksum = "sha256:f64c8bdc38f6265c7934cd418f190451e034b650a2f5b464c2e25bd7dd212d79"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/sass/dart-sass/releases/assets/893350022"
+checksum = "sha256:581039e6399c864c95e94c13e479a8e671efd9e4b8d1f8cf5847dc0551e1db95"
+url = "https://github.com/sass/dart-sass/releases/download/2.2.0/dart-sass-2.2.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/sass/dart-sass/releases/assets/904312105"
 provenance = "github-attestations"
 
 [tools."github:sass/dart-sass"."platforms.linux-x64"]
-checksum = "sha256:cafcf7b4688f452f5ac8ad0252bea53d611f8048eccb9e2c7a46249493192dd0"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/sass/dart-sass/releases/assets/893350072"
+checksum = "sha256:6e9b1ab103672d78b90bcd5e3bf7cf3c30ba8cc934764a6d0d50d4fc446432d3"
+url = "https://github.com/sass/dart-sass/releases/download/2.2.0/dart-sass-2.2.0-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/sass/dart-sass/releases/assets/904312152"
 provenance = "github-attestations"
 
 [tools."github:sass/dart-sass"."platforms.macos-arm64"]
-checksum = "sha256:c636faa43d74b68fed6dd6d3a7359ce07c761c9040f2f97a91f6c0b1ff383ce4"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/sass/dart-sass/releases/assets/893350081"
+checksum = "sha256:2ee65981decc251dad727649b5b983b7927fba96937188d9dda04653ad7c848d"
+url = "https://github.com/sass/dart-sass/releases/download/2.2.0/dart-sass-2.2.0-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/sass/dart-sass/releases/assets/904312147"
 provenance = "github-attestations"
 
 [[tools.go]]
