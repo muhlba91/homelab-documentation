@@ -1,19 +1,11 @@
 ---
-baseURL: https://example.org/
+baseURL: https://muhlba91.github.io/homelab-documentation/
 locale: en-US
 title: Homelab Documentation
-
-enableGitInfo: false
-enableInlineShortcodes: true
-
-caches:
-  images:
-    dir: :cacheDir/images
 
 module:
   imports:
     - path: github.com/imfing/hextra # theme: https://imfing.github.io/hextra/docs/getting-started/
-    - path: github.com/hugo-mods/icons
 
 markup:
   goldmark:
@@ -27,27 +19,30 @@ menu:
     - name: Documentation
       pageRef: /docs
       weight: 1
-    - name: IP Addresses
-      pageRef: /docs/network/ip-addresses
-      weight: 1
+    - name: Sites
+      pageRef: /docs/sites
+      weight: 2
+    - name: AS201421
+      pageRef: /docs/as201421
+      weight: 3
     - name: Services
       pageRef: /docs/services
-      weight: 1
+      weight: 4
     - name: Contact ↗
       url: "https://github.com/muhlba91"
-      weight: 2
+      weight: 5
     - name: Search
-      weight: 3
+      weight: 6
       params:
         type: search
     - name: GitHub
-      weight: 4
+      weight: 7
       url: "https://github.com/muhlba91/homelab-documentation"
       params:
         icon: github
 
 params:
-  description: my description
+  description: Documentation of the tuxnet homelab and AS201421
 
   navbar:
     displayTitle: true
@@ -63,16 +58,6 @@ params:
 
   externalLinkDecoration: true
 
-  displayUpdatedDate: true
-  dateFormat: "January 2, 2006"
-
-  blog:
-    list:
-      displayTags: true
-
-  toc:
-    displayTags: true
-
   highlight:
     copy:
       enable: true
@@ -86,9 +71,4 @@ params:
       tokenize: forward
 
   footer:
-    enable: false
-    displayCopyright: true
-    displayPoweredBy: false
-
-  comments:
     enable: false

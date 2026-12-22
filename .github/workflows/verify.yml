@@ -2,19 +2,16 @@
 name: Verify
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
   conform:
@@ -34,33 +31,9 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-  lint:
+  markdown-lint:
     runs-on: ubuntu-latest
-    name: Lint
-    permissions:
-      contents: read
-      packages: read
-      statuses: write
-
-    steps:
-      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-        with:
-          egress-policy: audit
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-
-      - uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
-        env:
-          LINTER_RULES_PATH: .
-          VALIDATE_MARKDOWN: true
-          MARKDOWN_CONFIG_FILE: .markdownlint.yaml
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  actionlint:
-    runs-on: ubuntu-latest
-    name: actionlint
+    name: Markdown Lint
 
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
@@ -71,7 +44,39 @@ jobs:
 
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
-      - run: actionlint
+      - run: make lint-markdown
+
+  actionlint:
+    runs-on: ubuntu-latest
+    name: Actionlint
+
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - run: make lint-actions
+
+  secrets:
+    runs-on: ubuntu-latest
+    name: Secret Scan
+
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - run: make secrets
 
   build:
     runs-on: ubuntu-latest
@@ -83,25 +88,7 @@ jobs:
           egress-policy: audit
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
 
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
-      # Go comes from mise; setup-go only restores the module cache.
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
-        id: pages
-
-      - run: |
-          echo "Dart Sass: $(sass --version)"
-          echo "Go: $(go version)"
-          echo "Hugo: $(hugo version)"
-          echo "Node.js: $(node --version)"
-
-      - run: |
-          [[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true
-
-      - run: |
-          hugo build
+      - run: make build

@@ -1,0 +1,3 @@
+[global]
+# prose and tables are not wrapped
+disable = ["MD013"]
