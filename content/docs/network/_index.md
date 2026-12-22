@@ -1,12 +1,12 @@
 ---
 title: Network
-weight: 2
-next: ip-addresses
+weight: 3
 ---
 
-This section details the networking configuration of the Tuxnet infrastructure, including BGP routing and IP address management across sites.
+The private network connects Vienna, OVH Beauharnois, Hetzner Frankfurt and Core. The public network is described under [AS201421](../as201421/_index.md).
 
-## Contents
-
-- [BGP Routing](bgp.md): Details on the Border Gateway Protocol configuration and peering.
-- [IP Address Management](ip-addresses/): Overview of CIDR blocks and IP assignments for Vienna, Munich, and core services.
+{{< cards >}}
+  {{< card link="address-plan" title="Address Plan" icon="table" >}}
+  {{< card link="site-to-site" title="Site-to-Site" icon="switch-horizontal" >}}
+  {{< card link="dns" title="DNS" icon="at-symbol" >}}
+{{< /cards >}}

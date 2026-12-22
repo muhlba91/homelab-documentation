@@ -1,12 +1,10 @@
 ---
 title: Services
-weight: 3
-next: core-infrastructure
+weight: 6
 ---
 
-This section provides an overview of the services running within the Tuxnet environment, categorized by their function and deployment location.
-
-## Contents
-
-- [Core Infrastructure](core-infrastructure.md): Essential services like HashiCorp Vault, VPN gateways, and monitoring tools.
-- [Mail Services](mail-services.md): Details on the self-hosted email stack, including Postfix, Dovecot, and spam protection.
+{{< cards >}}
+  {{< card link="core-services" title="Core Services" icon="shield-check" >}}
+  {{< card link="mail" title="Mail" icon="mail" >}}
+  {{< card link="applications" title="Applications" icon="collection" >}}
+{{< /cards >}}

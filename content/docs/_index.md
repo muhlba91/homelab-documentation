@@ -2,12 +2,13 @@
 title: Documentation
 ---
 
-The documentation is organized into several sections covering different aspects of the homelab environment.
-
-## Sections
-
 {{< cards >}}
-  {{< card link="infrastructure" title="Infrastructure" icon="server" >}}
-  {{< card link="ip-addresses" title="IP Addresses" icon="globe" >}}
-  {{< card link="services" title="Services" icon="bookmark" >}}
+  {{< card link="overview" title="Overview" icon="map" >}}
+  {{< card link="sites" title="Sites" icon="server" >}}
+  {{< card link="network" title="Network" icon="share" >}}
+  {{< card link="as201421" title="AS201421" icon="globe-alt" >}}
+  {{< card link="platform" title="Platform" icon="cube" >}}
+  {{< card link="services" title="Services" icon="collection" >}}
+  {{< card link="smart-home" title="Smart Home" icon="home" >}}
+  {{< card link="how-its-managed" title="How It's Managed" icon="code" >}}
 {{< /cards >}}
