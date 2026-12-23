@@ -17,7 +17,8 @@ A standard site owns a block of ten /16 ranges, and its LAN is the first one. A 
 | `10.50` to `10.59` | OVH Beauharnois |
 | `10.60` to `10.69` | Lab |
 | `10.70` to `10.99` | Spare |
-| `10.100` to `10.199` | [Cluster ranges](cluster-ranges.md) |
+| `10.100` to `10.149` | Spare (the Hetzner Frankfurt LAN until its rebuild) |
+| `10.150` to `10.199` | [Cluster ranges](cluster-ranges.md) |
 | `10.244` to `10.249` | Kubernetes cluster CIDRs |
 | `10.250` to `10.255` | VPN |
 
@@ -26,7 +27,7 @@ A standard site owns a block of ten /16 ranges, and its LAN is the first one. A 
 | Site | IPv4 | IPv6 |
 | --- | --- | --- |
 | Vienna | `10.0.0.0/16` | `2a01:aea0:dd3:25a::/64` (assigned by the ISP) |
-| Hetzner Frankfurt ([planned](../../sites/hetzner-frankfurt.md#planned-rebuild)) | `10.40.0.0/16` | Private /48 |
+| Hetzner Frankfurt ([planned](../../sites/hetzner-frankfurt.md#planned-rebuild)) | `10.40.0.0/16` | `fdd7:6a30:72a4::/48` |
 | OVH Beauharnois | `10.50.0.0/16` | `fd9a:7707:457d::/48` |
 | Core | `10.21.0.0/16` | None |
 | Mail | `10.20.0.0/16` | None |
