@@ -36,12 +36,12 @@ IPv6 ranges come from a private /48 per site. The first cluster of a site uses:
 
 | Range | Location |
 | --- | --- |
-| Pods | `<prefix>:101::/64` |
+| Pods | `<prefix>:101::/96` |
 | Services | `<prefix>:102::/108` |
 | Load balancers (routed) | `<prefix>:103::/64` |
 | Cluster CIDR | `<prefix>:1000::/56` |
 
-A /108 is the largest service range Kubernetes accepts for IPv6. Each node gets a /112 of the pod range. A second cluster at the same site would use `:201`, `:202`, `:203` and `:2000`.
+A /108 is the largest service range Kubernetes accepts for IPv6. Each node gets a /112 of the pod range. Cilium allows at most 16 bits between the pool and the per-node size, so the pool is a /96. A second cluster at the same site would use `:201`, `:202`, `:203` and `:2000`.
 
 | Site | Private /48 |
 | --- | --- |
