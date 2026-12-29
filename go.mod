@@ -3,5 +3,5 @@ module github.com/muhlba91/homelab-documentation
 go 1.27.5
 
 require (
-	github.com/imfing/hextra v0.13.0 // indirect
+	github.com/imfing/hextra v0.13.1 // indirect
 )
