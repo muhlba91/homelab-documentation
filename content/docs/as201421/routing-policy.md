@@ -14,6 +14,7 @@ weight: 3
 - Only a default route is accepted from peers. Core does not hold a full routing table.
 - Default routes from primary sessions get a local preference of 100, and those from backup sessions 50. Outgoing traffic uses a backup session only when no primary one is available.
 - Outgoing traffic is spread over up to three primary sessions.
+- The exchanges (IXFabric, EVIX) send no default route and only carry incoming traffic. The EVIX sessions are prepended like backup sessions.
 
 ## Sites
 
